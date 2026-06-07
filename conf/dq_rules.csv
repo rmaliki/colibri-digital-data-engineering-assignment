@@ -1,0 +1,6 @@
+rule_name,column,expression,description
+valid_timestamp,timestamp,timestamp IS NOT NULL,Reading must have a parseable timestamp
+valid_turbine_id,turbine_id,turbine_id BETWEEN 1 AND 15,Turbine id must belong to the 15-turbine farm
+wind_speed_in_range,wind_speed,wind_speed IS NULL OR wind_speed BETWEEN 0 AND 50,Wind speed must be a physically plausible m/s value
+wind_direction_in_range,wind_direction,wind_direction IS NULL OR wind_direction BETWEEN 0 AND 360,Wind direction must be a compass bearing in degrees
+power_output_in_range,power_output,power_output IS NULL OR power_output BETWEEN 0 AND 10,Power output must be non-negative and within turbine capacity (MW)

@@ -1,0 +1,23 @@
+# Orchestration: a daily job that refreshes the medallion pipeline.
+# The CSVs are appended daily, so the job runs every morning to process the
+# previous 24h of readings. Auto Loader makes the pipeline task incremental.
+resources:
+  jobs:
+    turbine_daily_job:
+      name: turbine-daily-${bundle.target}
+      schedule:
+        # 06:00 UTC every day.
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status}
+      tasks:
+        - task_key: refresh_medallion_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.turbine_pipeline.id}
+            full_refresh: false
+      email_notifications:
+        on_failure:
+          - data-engineering-alerts@example.com
+      max_concurrent_runs: 1
+      queue:
+        enabled: true

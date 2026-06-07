@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turbine-pipeline"
+version = "0.1.0"
+description = "Medallion data pipeline for wind-turbine telemetry on Databricks."
+requires-python = ">=3.10"
+dependencies = ["pyspark>=3.5,<4.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["turbine_pipeline*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+  "unit: fast, isolated transformation tests",
+  "integration: end-to-end pipeline tests over sample data",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+# conftest must set the process timezone before importing Spark.
+"tests/conftest.py" = ["E402"]
+# Local entry-point scripts adjust sys.path before importing the package.
+"scripts/*.py" = ["E402"]

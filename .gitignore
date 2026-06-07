@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+
+# Spark / local pipeline output
+output/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Databricks bundle build artifacts
+.databricks/
+
+# OS
+.DS_Store

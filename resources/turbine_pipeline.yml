@@ -1,0 +1,24 @@
+# Declarative (Lakeflow / DLT) pipeline: bronze -> silver -> gold.
+resources:
+  pipelines:
+    turbine_pipeline:
+      name: turbine-medallion-${bundle.target}
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      # `development` is set automatically from the target's `mode` (development
+      # in dev, production in prod).
+      continuous: false
+      photon: true
+      serverless: true
+      libraries:
+        - file:
+            path: ../src/bronze.py
+        - file:
+            path: ../src/silver.py
+        - file:
+            path: ../src/gold.py
+      configuration:
+        turbine.source_path: ${var.source_path}
+        turbine.dq_rules_path: ${var.dq_rules_path}
+        # Make the shared library importable from the pipeline files.
+        pipelines.externalLibraries: "true"

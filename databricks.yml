@@ -1,0 +1,49 @@
+# Databricks Asset Bundle definition for the wind-turbine data pipeline.
+# Deploy with:  databricks bundle deploy -t dev
+# Run with:     databricks bundle run turbine_daily_job -t dev
+bundle:
+  name: turbine-pipeline
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the pipeline's tables.
+    default: workspace
+  schema:
+    description: Target schema (database) for the pipeline's tables.
+    default: turbine
+  source_path:
+    description: Volume path where the daily turbine CSVs land (Auto Loader source).
+    default: /Volumes/workspace/turbine/landing
+  dq_rules_path:
+    description: Workspace path to the CSV-driven DQ rule set.
+    default: ${workspace.file_path}/conf/dq_rules.csv
+  schedule_pause_status:
+    description: Whether the daily schedule is active. Paused in dev by default.
+    default: PAUSED
+  warehouse_id:
+    description: SQL warehouse backing the Lakeview dashboard datasets.
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-ef3769ec-c180.cloud.databricks.com
+    variables:
+      schema: turbine_dev
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-ef3769ec-c180.cloud.databricks.com
+      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      schema: turbine
+      schedule_pause_status: UNPAUSED
+    permissions:
+      - level: CAN_MANAGE
+        group_name: data-engineering
