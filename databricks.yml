@@ -40,10 +40,10 @@ targets:
     mode: production
     workspace:
       host: https://dbc-ef3769ec-c180.cloud.databricks.com
-      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       schema: turbine
       schedule_pause_status: UNPAUSED
     permissions:
       - level: CAN_MANAGE
-        group_name: data-engineering
+        user_name: ${workspace.current_user.userName}
